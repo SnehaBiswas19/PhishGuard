@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dangerous site blocked - PhishGuard</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body data-v="dangerous">
+  <div class="page">
+    <header class="brand"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#shield-check"/></svg><b>PhishGuard</b></header>
+    <main>
+      <section class="verdict" aria-label="Risk rating">
+        <figure id="dial"></figure>
+        <p class="vword">Blocked</p>
+      </section>
+      <section class="detail">
+        <h1>This site was blocked</h1>
+        <p class="host mono" id="hostline"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#shield-x"/></svg><span id="host">...</span></p>
+        <p class="lead">PhishGuard stopped this address before it loaded because it looks like a phishing or scam site.</p>
+        <h2>Why it was blocked</h2>
+        <ul id="reasons" class="reasons"></ul>
+        <div class="actions">
+          <button id="back" class="btn primary" type="button"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"/></svg>Back to safety</button>
+          <button id="continue" class="btn" type="button">Continue anyway</button>
+          <button id="trust" class="btn" type="button">This site is safe</button>
+        </div>
+        <p class="hint">&ldquo;Continue anyway&rdquo; skips this warning for this site for 10 minutes. &ldquo;This site is safe&rdquo; stops PhishGuard blocking it in future. Never enter passwords or payment details on a site you do not trust.</p>
+      </section>
+    </main>
+  </div>
+  <script src="lib/ui.js"></script>
+  <script src="warning.js"></script>
+</body>
+</html>

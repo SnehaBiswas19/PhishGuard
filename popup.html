@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-v="loading">
+  <div class="top">
+    <header class="bar">
+      <div class="logo"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#shield-check"/></svg><span>PhishGuard</span></div>
+      <div class="bar-actions">
+        <button id="rescan" class="btn icon sm" type="button" title="Scan this page again" aria-label="Scan this page again"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#rotate-cw"/></svg></button>
+        <button id="dashboard" class="btn icon sm" type="button" title="Open dashboard" aria-label="Open dashboard"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#layout-dashboard"/></svg></button>
+      </div>
+    </header>
+    <section class="hero" aria-live="polite">
+      <figure id="dial"></figure>
+      <h1 id="verdict">Checking this page</h1>
+      <p class="host mono" id="hostline" hidden><svg class="i" id="lockIcon" aria-hidden="true"><use href="icons/sprite.svg#lock"/></svg><span id="host"></span></p>
+      <p class="summary" id="summary"></p>
+    </section>
+  </div>
+
+  <section class="block" id="whyBox" hidden>
+    <h2>Why</h2>
+    <ul class="why" id="why"></ul>
+  </section>
+
+  <section class="block" id="checksBox" hidden>
+    <h2>Checks</h2>
+    <ul class="checks" id="checks"></ul>
+    <p class="naline" id="naline" hidden></p>
+  </section>
+
+  <details class="more" id="more" hidden>
+    <summary><span>Details</span><svg class="i chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-down"/></svg></summary>
+    <div class="more-body">
+      <div id="ai" hidden>
+        <h3>AI analysis of the address</h3>
+        <div id="models" class="models"></div>
+        <p class="faint small" id="aiNote"></p>
+      </div>
+      <div id="qr" hidden><h3>QR codes on this page</h3><ul class="plain" id="qrList"></ul></div>
+      <div id="findings"></div>
+      <p class="faint small">Components overlap, so they are shown separately and not added together.</p>
+    </div>
+  </details>
+
+  <section class="block fb" id="fb" hidden>
+    <p>Is this verdict wrong?</p>
+    <div class="fb-actions">
+      <button id="markSafe" class="btn sm" type="button"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#check"/></svg>Mark as safe</button>
+      <button id="markBad" class="btn sm" type="button"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#ban"/></svg>Report as phishing</button>
+    </div>
+    <p class="faint small" id="learned" hidden></p>
+  </section>
+
+  <footer class="foot">Heuristic and statistical checks run on this device. A clean result is not a guarantee.</footer>
+  <script src="lib/ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

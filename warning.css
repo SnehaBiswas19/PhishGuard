@@ -1,0 +1,18 @@
+body { --tone: var(--red); min-height: 100vh; background: var(--fog); }
+.page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: 22px 32px 40px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.02em; } .brand .i { width: 24px; height: 24px; color: var(--cobalt); }
+main { align-self: center; justify-self: center; width: min(1040px, 100%); display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); animation: rise .5s var(--ease) both; }
+.verdict { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 40px 24px; background: color-mix(in oklab, var(--tone) 8%, var(--paper)); border-right: 1px solid color-mix(in oklab, var(--tone) 22%, var(--line)); }
+.verdict #dial { width: 280px; } .vword { font-size: 20px; font-weight: 650; letter-spacing: -.02em; color: var(--tone); margin: 4px 0 0; }
+.detail { padding: 44px 48px; }
+h1 { font-size: 34px; font-weight: 660; letter-spacing: -.04em; line-height: 1.1; }
+.host { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 8px 14px; max-width: 100%; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--red) 35%, var(--line)); background: color-mix(in oklab, var(--red) 7%, var(--paper)); font-size: 18px; font-weight: 520; }
+.host span { overflow-wrap: anywhere; } .host .i { color: var(--red); width: 22px; height: 22px; }
+.lead { margin-top: 14px; color: var(--ink-2); font-size: 16px; max-width: 52ch; text-wrap: pretty; }
+h2 { margin: 26px 0 8px; font-size: 13px; font-weight: 620; color: var(--ink-3); letter-spacing: .01em; }
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .reasons li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; } .reasons li:first-child { border-top: 0; }
+.reasons .i { color: var(--red); margin-top: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; } .actions .btn { height: 42px; padding: 0 18px; border-radius: 11px; }
+.hint { margin-top: 16px; color: var(--ink-3); font-size: 13px; max-width: 60ch; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } .verdict { border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--tone) 22%, var(--line)); padding: 28px 16px; } .verdict #dial { width: 240px; } .detail { padding: 28px 24px 32px; } h1 { font-size: 28px; } .page { padding: 16px; } }

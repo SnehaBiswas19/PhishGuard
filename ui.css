@@ -1,0 +1,88 @@
+/* PhishGuard design system: shared by popup, dashboard and warning page.
+   Idea: an inspection instrument. Hairlines instead of card stacks, one dial as the hero, hostnames in mono. */
+@font-face { font-family: "Geist"; src: url(fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fog: #edf0f5;  --paper: #ffffff;  --raise: #f6f8fb;
+  --ink: #13213b;  --ink-2: #4a5873;  --ink-3: #7a869c;
+  --line: #dde3ec; --line-2: #c6cfdd;
+  --teal: #0b9a70; --amber: #cf8700; --red: #d9363a; --cobalt: #2d5bff;
+  --radius: 12px;
+  --ring: 0 0 0 3px color-mix(in oklab, var(--cobalt) 38%, transparent);
+  --shadow: 0 1px 2px rgba(19, 33, 59, .06), 0 8px 24px rgba(19, 33, 59, .08);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fog: #0a1222; --paper: #101a2f; --raise: #15213a;
+    --ink: #e8edf7; --ink-2: #aab6cc; --ink-3: #7684a1;
+    --line: #22304b; --line-2: #31425f;
+    --teal: #3dd6a5; --amber: #ffc24b; --red: #ff6b6f; --cobalt: #86a2ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }      /* author display rules (flex, grid) must never un-hide hidden elements */
+body { margin: 0; font: 400 14px/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.mono { font-family: var(--mono); letter-spacing: -.01em; }
+.muted { color: var(--ink-2); } .faint { color: var(--ink-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hl { color: var(--red); background: color-mix(in oklab, var(--red) 14%, transparent); border-radius: 3px; padding: 0 1px; font-weight: 700; }   /* look-alike characters in a host name */
+
+/* icons (Lucide, ISC) */
+.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -.2em; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font-weight: 560; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+.btn:hover { background: var(--raise); border-color: var(--ink-3); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .switch input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, nav button:focus-visible { outline: none; box-shadow: var(--ring); }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary:hover { background: color-mix(in oklab, var(--ink) 88%, var(--cobalt)); }
+.btn.icon { width: 36px; padding: 0; }
+.btn.sm { height: 30px; padding: 0 11px; font-size: 13px; border-radius: 8px; }
+.btn.danger { color: var(--red); } .btn.danger:hover { border-color: var(--red); background: color-mix(in oklab, var(--red) 8%, transparent); }
+.btn:disabled { opacity: .55; cursor: progress; }
+.btn.spinning .i { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* level indicator: a dot + word, with a 3-notch meter */
+.lvl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.meter { display: inline-grid; grid-auto-flow: column; gap: 2px; }
+.meter i { width: 9px; height: 5px; border-radius: 2px; background: var(--line-2); }
+.lvl.high { color: var(--red); } .lvl.high .meter i:nth-child(-n+3) { background: var(--red); }
+.lvl.medium { color: var(--amber); } .lvl.medium .meter i:nth-child(-n+2) { background: var(--amber); }
+.lvl.low { color: var(--teal); } .lvl.low .meter i:nth-child(1) { background: var(--teal); }
+.lvl.none { color: var(--teal); } .lvl.none .meter i { background: color-mix(in oklab, var(--teal) 45%, var(--line-2)); }
+.lvl.na { color: var(--ink-3); font-weight: 500; }
+
+/* chips + switch */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 560; background: var(--raise); border: 1px solid var(--line); color: var(--ink-2); }
+.chip.bad { color: var(--red); border-color: color-mix(in oklab, var(--red) 35%, var(--line)); background: color-mix(in oklab, var(--red) 8%, var(--paper)); }
+.chip.warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 40%, var(--line)); background: color-mix(in oklab, var(--amber) 9%, var(--paper)); }
+.chip.ok { color: var(--teal); border-color: color-mix(in oklab, var(--teal) 35%, var(--line)); background: color-mix(in oklab, var(--teal) 8%, var(--paper)); }
+.switch { position: relative; display: inline-block; width: 40px; height: 24px; flex: none; }
+.switch input { appearance: none; position: absolute; inset: 0; margin: 0; border-radius: 99px; background: var(--line-2); cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .25s var(--ease); }
+.switch input:checked { background: var(--teal); } .switch input:checked::after { transform: translateX(16px); }
+
+/* the dial: the hero of every screen */
+.dial { position: relative; margin: 0; width: 240px; }
+.dial svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dial .seg { fill: none; stroke-width: 12; transition: opacity .5s var(--ease); }
+.dial .seg.safe { stroke: var(--teal); } .dial .seg.warn { stroke: var(--amber); } .dial .seg.bad { stroke: var(--red); }
+.dial .seg { opacity: .26; } .dial[data-zone="safe"] .seg.safe, .dial[data-zone="warn"] .seg.warn, .dial[data-zone="bad"] .seg.bad { opacity: 1; }
+.dial .tick { stroke: var(--line-2); stroke-width: 1.2; } .dial text { fill: var(--ink-3); font: 500 9px var(--mono); }
+.dial .needle { transform-origin: 120px 124px; transform: rotate(-90deg); transition: transform 1s var(--ease); }
+.dial .needle line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; } .dial .hub { fill: var(--ink); }
+.dial .read { position: static; margin-top: -6px; text-align: center; pointer-events: none; line-height: 1; }
+.dial .read b { font-size: 44px; font-weight: 640; letter-spacing: -.045em; } .dial .read span { font-size: 18px; font-weight: 500; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

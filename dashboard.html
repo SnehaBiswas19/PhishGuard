@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard dashboard</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#shield-check"/></svg><b>PhishGuard</b></div>
+    <nav id="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" aria-selected="true"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#layout-dashboard"/></svg><span>Overview</span></button>
+      <button role="tab" data-tab="history" aria-selected="false"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#history"/></svg><span>Threat history</span></button>
+      <button role="tab" data-tab="analytics" aria-selected="false"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#chart-no-axes-column"/></svg><span>Analytics</span></button>
+      <button role="tab" data-tab="email" aria-selected="false"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#mail"/></svg><span>Email check</span></button>
+      <button role="tab" data-tab="settings" aria-selected="false"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#sliders-horizontal"/></svg><span>Settings</span></button>
+    </nav>
+    <div class="prot">
+      <label class="switch"><input id="protToggle" type="checkbox" aria-label="Real-time protection"></label>
+      <div><b id="protLabel">Protection on</b><small>Scanning every page</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="pagehead"><h1 id="pageTitle">Overview</h1><p id="pageSub" class="muted"></p></header>
+
+    <section id="tab-overview" class="tab" role="tabpanel">
+      <div class="statline" id="statline"></div>
+      <section class="block">
+        <div class="blockhead"><h2>Last 14 days</h2><p class="legend"><i class="k safe"></i>Safe<i class="k warn"></i>Suspicious<i class="k bad"></i>Dangerous<span class="faint" id="ribbonNote"></span></p></div>
+        <div id="ribbon" class="ribbon"></div>
+      </section>
+      <div class="cols">
+        <section class="block"><div class="blockhead"><h2>Needs attention</h2><button class="link" data-goto="history">See all</button></div><ul id="latest" class="rows"></ul></section>
+        <section class="block"><div class="blockhead"><h2>How attacks showed up</h2><button class="link" data-goto="analytics">Details</button></div><div id="techShort" class="bars"></div></section>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab" role="tabpanel" hidden>
+      <div class="toolbar">
+        <label class="search"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#search"/></svg><input id="q" type="search" placeholder="Search sites or reasons" aria-label="Search history"></label>
+        <div class="seg" id="vf" role="group" aria-label="Filter">
+          <button data-v="" aria-pressed="true">All</button><button data-v="dangerous" aria-pressed="false">Dangerous</button><button data-v="suspicious" aria-pressed="false">Suspicious</button><button data-v="blocked" aria-pressed="false">Blocked</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="exportCsv" class="btn sm"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#file-down"/></svg>Export CSV</button>
+        <button id="clearHistory" class="btn sm danger"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#trash-2"/></svg>Clear</button>
+      </div>
+      <ul id="histList" class="hist"></ul>
+      <p id="histEmpty" class="empty" hidden>No threats recorded yet. Safe sites are counted but not listed.</p>
+      <button id="more" class="btn sm" hidden>Show more</button>
+    </section>
+
+    <section id="tab-analytics" class="tab" role="tabpanel" hidden>
+      <div class="cols">
+        <section class="block"><div class="blockhead"><h2>This week vs last week</h2></div><div id="weekly" class="weekly"></div></section>
+        <section class="block"><div class="blockhead"><h2>Outcome of all scans</h2></div><div id="mix"></div></section>
+      </div>
+      <section class="block"><div class="blockhead"><h2>Attack techniques seen</h2></div><div id="tech" class="bars"></div></section>
+    </section>
+
+    <section id="tab-email" class="tab" role="tabpanel" hidden>
+      <div class="emailgrid">
+        <section class="block">
+          <div class="blockhead"><h2>Paste a message</h2></div>
+          <p class="hint">Include the headers if you can: in Gmail choose <em>Show original</em>, in Outlook <em>View message source</em>. Nothing leaves your device.</p>
+          <textarea id="emailText" rows="14" spellcheck="false" aria-label="Email text" placeholder="From: ...&#10;Subject: ...&#10;&#10;Message body"></textarea>
+          <div class="row"><button id="analyzeEmail" class="btn primary"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#scan-search"/></svg>Analyse email</button><button id="exampleEmail" class="btn">Load phishing example</button></div>
+        </section>
+        <section class="block" id="emailResult" aria-live="polite"><p class="empty">Results appear here.</p></section>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab" role="tabpanel" hidden>
+      <section class="block"><div class="blockhead"><h2>Protection</h2></div><div id="toggles"></div></section>
+      <section class="block">
+        <div class="blockhead"><h2>Google Safe Browsing</h2></div>
+        <p class="hint">Optional. Checks each page address against Google&rsquo;s live list of unsafe sites. When a key is set, <b>the address of every page you open is sent to Google</b>. Leave it empty to keep all checks on this device.</p>
+        <div class="keyrow"><input id="apiKey" type="text" autocomplete="off" spellcheck="false" placeholder="API key (AIza...)" aria-label="Safe Browsing API key"><button id="saveKey" class="btn primary">Save key</button><span id="saved" role="status" class="faint"></span></div>
+      </section>
+      <div class="cols">
+        <section class="block"><div class="blockhead"><h2>Models</h2></div><div id="modelInfo" class="deflist"></div></section>
+        <section class="block"><div class="blockhead"><h2>Your data</h2></div>
+          <p class="hint">Stored only in this browser: host names of flagged sites, counters and your feedback.</p>
+          <div class="row wrap"><button id="exportAll" class="btn sm"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#download"/></svg>Export</button><button id="resetLearn" class="btn sm">Reset learning</button><button id="clearAll" class="btn sm danger"><svg class="i" aria-hidden="true"><use href="icons/sprite.svg#trash-2"/></svg>Clear history &amp; stats</button></div>
+          <p id="dataMsg" role="status" class="hint"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="lib/common.js"></script>
+<script src="lib/urlAnalyzer.js"></script>
+<script src="lib/ml.js"></script>
+<script src="lib/threats.js"></script>
+<script src="lib/email.js"></script>
+<script src="lib/ui.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
